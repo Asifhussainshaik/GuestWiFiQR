@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuestWiFiQR</title>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>Guest WiFi<span class="accent-text">QR</span></h1>
+      <p>Generate secure connection codes for your guests.</p>
+    </header>
+
+    <main class="glass-container">
+      <section class="config-section">
+        <h2>Network Details</h2>
+        <form id="wifi-form">
+          <div class="input-group">
+            <label for="ssid">Network Name (SSID)</label>
+            <input type="text" id="ssid" placeholder="e.g., MyHomeWiFi" required autocomplete="off" />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="••••••••" />
+              <button type="button" id="toggle-password" aria-label="Toggle password visibility">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="eye-icon">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="encryption">Encryption</label>
+            <div class="select-wrapper">
+              <select id="encryption">
+                <option value="WPA">WPA/WPA2/WPA3 (Standard)</option>
+                <option value="WEP">WEP (Legacy)</option>
+                <option value="nopass">None (Open)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="hidden">
+            <label for="hidden">Hidden Network</label>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview-section">
+        <div class="qr-card" id="qr-card">
+          <div class="qr-placeholder" id="qr-placeholder">
+            <p>Enter details to generate</p>
+          </div>
+          <canvas id="qr-canvas" style="display: none;"></canvas>
+          <!-- Decoration -->
+          <div class="corner-accents"></div>
+        </div>
+
+        <div class="actions">
+          <button id="download-btn" class="btn primary" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download JPG
+          </button>
+          <button id="print-btn" class="btn secondary" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Offline capable • Secure • Fast</p>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
